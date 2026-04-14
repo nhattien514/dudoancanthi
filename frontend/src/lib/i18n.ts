@@ -2,7 +2,7 @@ import type { Lang } from "./types";
 
 const translations: Record<Lang, Record<string, string>> = {
   vi: {
-    title: "PreMO - Dự đoán nguy cơ cận thị",
+    title: "Viet Can - Dự đoán nguy cơ cận thị",
     subtitle: "Công cụ đánh giá nguy cơ phát triển cận thị ở trẻ em dựa trên mô hình PreMO (Predicting Myopia Onset)",
     citation: 'Dựa trên: Fulton et al. (2025) "Cross-population validation of the PreMO risk indicator for predicting myopia onset in children"',
     section_patient: "Thông tin bệnh nhân",
@@ -103,7 +103,7 @@ const translations: Record<Lang, Record<string, string>> = {
     high: "Nguy cơ cao",
   },
   en: {
-    title: "PreMO - Myopia Risk Prediction",
+    title: "Viet Can - Myopia Risk Prediction",
     subtitle: "A tool for assessing the risk of myopia development in children based on the PreMO model (Predicting Myopia Onset)",
     citation: 'Based on: Fulton et al. (2025) "Cross-population validation of the PreMO risk indicator for predicting myopia onset in children"',
     section_patient: "Patient Information",
