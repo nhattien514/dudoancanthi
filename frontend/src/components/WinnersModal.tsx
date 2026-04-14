@@ -5,11 +5,12 @@ import { ReloadOutlined, TrophyOutlined } from "@ant-design/icons";
 import { PRIZES } from "@/components/SpinWheel";
 
 interface Winner {
-  full_name: string;
+  full_name: string | null;
   phone: string;
   prize_name: string;
   prize_index: number;
-  registered_at: string;
+  spun_at: string;
+  registered_at: string | null;
 }
 
 interface WinnersModalProps {
@@ -56,9 +57,9 @@ export default function WinnersModal({ open, onClose }: WinnersModalProps) {
       title: "Họ và tên",
       dataIndex: "full_name",
       key: "full_name",
-      render: (name: string) => (
-        <span style={{ fontWeight: 600, color: "#e8edf5" }}>{name}</span>
-      ),
+      render: (name: string | null) => name
+        ? <span style={{ fontWeight: 600, color: "#e8edf5" }}>{name}</span>
+        : <span style={{ color: "#5a6d8e", fontStyle: "italic" }}>Chưa đăng ký</span>,
     },
     {
       title: "Số điện thoại",
@@ -90,9 +91,9 @@ export default function WinnersModal({ open, onClose }: WinnersModalProps) {
       },
     },
     {
-      title: "Thời gian",
-      dataIndex: "registered_at",
-      key: "registered_at",
+      title: "Thời gian quay",
+      dataIndex: "spun_at",
+      key: "spun_at",
       render: (t: string) => (
         <span style={{ color: "#8899b8", fontSize: 12 }}>
           {new Date(t).toLocaleString("vi-VN")}

@@ -74,10 +74,9 @@ router.post("/register", async (req: Request, res: Response) => {
 router.get("/winners", async (_req: Request, res: Response) => {
   try {
     const result = await pool.query(
-      `SELECT full_name, phone, prize_name, prize_index, registered_at
+      `SELECT full_name, phone, prize_name, prize_index, spun_at, registered_at
        FROM spin_results
-       WHERE full_name IS NOT NULL
-       ORDER BY registered_at DESC`
+       ORDER BY spun_at DESC`
     );
     res.json({ winners: result.rows });
   } catch (err) {

@@ -77,7 +77,7 @@ export default function LandingPage() {
       // Spin the wheel
       wheelRef.current?.spin(targetIndex);
 
-      // Sau khi animation kết thúc: tắt nhạc, lưu DB, hiện modal
+      // Sau khi animation kết thúc (15s): tắt nhạc, lưu DB, hiện modal
       setTimeout(async () => {
         audioRef.current?.pause();
         audioRef.current = null;
@@ -91,7 +91,7 @@ export default function LandingPage() {
           // Non-blocking: show modal even if DB save fails
         }
         setModalOpen(true);
-      }, 4300);
+      }, 15300);
     } catch {
       message.error("Lỗi kết nối. Vui lòng thử lại.");
       setSpinTriggered(false);

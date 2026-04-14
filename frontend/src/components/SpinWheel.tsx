@@ -61,7 +61,7 @@ const SpinWheel = forwardRef<SpinWheelHandle, object>(function SpinWheel(_props,
 
       setTimeout(() => {
         setIsSpinning(false);
-      }, 4200);
+      }, 15000);
     },
   }));
 
@@ -91,7 +91,7 @@ const SpinWheel = forwardRef<SpinWheelHandle, object>(function SpinWheel(_props,
           width: SIZE,
           height: SIZE,
           transition: isSpinning
-            ? "transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
+            ? "transform 15s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
             : "none",
           transform: `rotate(${rotation}deg)`,
           transformOrigin: "center",
