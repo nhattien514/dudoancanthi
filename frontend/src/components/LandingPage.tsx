@@ -1,9 +1,11 @@
 "use client";
 import { useRef, useState } from "react";
 import { ConfigProvider, Input, Button, message, theme } from "antd";
+import { TrophyOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import SpinWheel, { PRIZES, type SpinWheelHandle } from "@/components/SpinWheel";
 import SpinResultModal from "@/components/SpinResultModal";
+import WinnersModal from "@/components/WinnersModal";
 
 const antdTheme = {
   algorithm: theme.darkAlgorithm,
@@ -46,7 +48,9 @@ export default function LandingPage() {
   const [spinTriggered, setSpinTriggered] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(0);
+  const [winnersOpen, setWinnersOpen] = useState(false);
   const wheelRef = useRef<SpinWheelHandle>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const phoneValid = /^(03|05|07|08|09)\d{8}$/.test(phone);
 
@@ -65,11 +69,18 @@ export default function LandingPage() {
       setPrizeIndex(targetIndex);
       setSpinTriggered(true);
 
+      // Phát nhạc khi bắt đầu quay
+      const audio = new Audio("/audio/melodia-dla-zuzi.mp3");
+      audioRef.current = audio;
+      audio.play().catch(() => {}); // bỏ qua lỗi autoplay policy
+
       // Spin the wheel
       wheelRef.current?.spin(targetIndex);
 
-      // Save to DB and show modal after animation completes (4.3s)
+      // Sau khi animation kết thúc: tắt nhạc, lưu DB, hiện modal
       setTimeout(async () => {
+        audioRef.current?.pause();
+        audioRef.current = null;
         try {
           await fetch("/api/spin", {
             method: "POST",
@@ -218,8 +229,19 @@ export default function LandingPage() {
           <SpinWheel ref={wheelRef} />
         </div>
 
+        {/* Nút xem danh sách trúng thưởng */}
+        <div style={{ marginTop: 24 }}>
+          <Button
+            icon={<TrophyOutlined />}
+            onClick={() => setWinnersOpen(true)}
+            style={{ background: "transparent", borderColor: "#1a2d52", color: "#8899b8" }}
+          >
+            Danh sách trúng thưởng
+          </Button>
+        </div>
+
         {/* Prize cards */}
-        <div style={{ marginTop: 40 }}>
+        <div style={{ marginTop: 32 }}>
           <div style={{ color: "#8899b8", fontSize: 10, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>
             Danh sách giải thưởng
           </div>
@@ -276,6 +298,11 @@ export default function LandingPage() {
         prizeIndex={prizeIndex}
         phone={phone}
         onClose={() => setModalOpen(false)}
+      />
+
+      <WinnersModal
+        open={winnersOpen}
+        onClose={() => setWinnersOpen(false)}
       />
     </ConfigProvider>
   );

@@ -70,4 +70,19 @@ router.post("/register", async (req: Request, res: Response) => {
   }
 });
 
+// GET /api/spin/winners — danh sách người đã đăng ký nhận thưởng
+router.get("/winners", async (_req: Request, res: Response) => {
+  try {
+    const result = await pool.query(
+      `SELECT full_name, phone, prize_name, prize_index, registered_at
+       FROM spin_results
+       WHERE full_name IS NOT NULL
+       ORDER BY registered_at DESC`
+    );
+    res.json({ winners: result.rows });
+  } catch (err) {
+    res.status(500).json({ success: false, error: "Lỗi tải danh sách" });
+  }
+});
+
 export default router;

@@ -48,4 +48,7 @@ export const apiClient = {
 
   registerSpin: (body: { phone: string; fullName: string }) =>
     apiFetch("/api/spin/register", { method: "POST", body: JSON.stringify(body) }),
+
+  getWinners: () =>
+    apiFetch("/api/spin/winners"),
 };
