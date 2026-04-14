@@ -1,5 +1,10 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+/**
+ * Thin HTTP wrapper around the Express backend.
+ * Returns the raw Response — callers are responsible for checking response.ok / status.
+ * All proxy route handlers in /app/api/ use this and forward status codes to the browser.
+ */
 async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
   return fetch(`${API_URL}${path}`, {
     ...init,
@@ -11,19 +16,19 @@ async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
 }
 
 export const apiClient = {
-  predict: (body: unknown) =>
+  predict: (body: Record<string, unknown>) =>
     apiFetch("/predict", { method: "POST", body: JSON.stringify(body) }),
 
   getPatients: (search?: string | null) =>
     apiFetch(`/api/patients${search ? `?search=${encodeURIComponent(search)}` : ""}`),
 
-  createPatient: (body: unknown) =>
+  createPatient: (body: Record<string, unknown>) =>
     apiFetch("/api/patients", { method: "POST", body: JSON.stringify(body) }),
 
   getPatient: (id: string) =>
     apiFetch(`/api/patients/${id}`),
 
-  updatePatient: (id: string, body: unknown) =>
+  updatePatient: (id: string, body: Record<string, unknown>) =>
     apiFetch(`/api/patients/${id}`, { method: "PUT", body: JSON.stringify(body) }),
 
   deletePatient: (id: string) =>
