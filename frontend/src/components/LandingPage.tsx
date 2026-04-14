@@ -61,7 +61,7 @@ export default function LandingPage() {
         return;
       }
       // Determine prize before spinning
-      const targetIndex = Math.floor(Math.random() * 6);
+      const targetIndex = Math.floor(Math.random() * PRIZES.length);
       setPrizeIndex(targetIndex);
       setSpinTriggered(true);
 
