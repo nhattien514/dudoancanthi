@@ -39,4 +39,13 @@ export const apiClient = {
 
   deletePrediction: (id: string) =>
     apiFetch(`/api/predictions/${id}`, { method: "DELETE" }),
+
+  checkSpin: (phone: string) =>
+    apiFetch(`/api/spin/check?phone=${encodeURIComponent(phone)}`),
+
+  saveSpin: (body: { phone: string; prizeIndex: number; prizeName: string }) =>
+    apiFetch("/api/spin", { method: "POST", body: JSON.stringify(body) }),
+
+  registerSpin: (body: { phone: string; fullName: string }) =>
+    apiFetch("/api/spin/register", { method: "POST", body: JSON.stringify(body) }),
 };
