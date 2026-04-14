@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: premo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: premo_myopia
+      POSTGRES_USER: premo
+      POSTGRES_PASSWORD: premo_2026
+    ports:
+      - "5433:5432"
+    volumes:
+      - premo_data:/var/lib/postgresql/data
+      - ./src/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U premo -d premo_myopia"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: premo-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: premo_myopia
+      DB_USER: premo
+      DB_PASSWORD: premo_2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: premo-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:5000
+    depends_on:
+      - backend
+
+volumes:
+  premo_data:
