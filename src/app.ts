@@ -5,6 +5,7 @@
  * a child's risk of developing myopia using the PreMO risk indicator.
  */
 
+import "dotenv/config";
 import express, { Request, Response } from "express";
 import path from "path";
 import { calculatePremo, RiskLevel, Lang } from "./premo-engine";
