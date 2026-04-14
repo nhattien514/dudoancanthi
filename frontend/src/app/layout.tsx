@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { AppProvider } from "@/contexts/AppContext";
 
 export const metadata: Metadata = {
   title: "Viet Can - Dự đoán nguy cơ cận thị ở trẻ em",
@@ -15,8 +16,10 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <body>
-        <Navbar />
-        <div style={{ paddingTop: "52px" }}>{children}</div>
+        <AppProvider>
+          <Navbar />
+          <div style={{ paddingTop: "52px" }}>{children}</div>
+        </AppProvider>
       </body>
     </html>
   );

@@ -1,48 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ConfigProvider, Segmented, Select, theme } from "antd";
-import { GlobalOutlined, MoonOutlined, SunOutlined } from "@ant-design/icons";
-import type { Lang, Patient, PredictResponse } from "@/lib/types";
+import { useState } from "react";
+import { ConfigProvider, theme } from "antd";
+import type { Patient, PredictResponse } from "@/lib/types";
 import { t } from "@/lib/i18n";
+import { useAppContext } from "@/contexts/AppContext";
 import PatientSection from "@/components/PatientSection";
 import PredictionForm from "@/components/PredictionForm";
 import ResultPanel from "@/components/ResultPanel";
 import HistoryModal from "@/components/HistoryModal";
 import ScoringTable from "@/components/ScoringTable";
 
-type ColorMode = "dark" | "light";
-
-const COLOR_MODE_STORAGE_KEY = "vietcan-color-mode";
-
-function resolveInitialColorMode(): ColorMode {
-  if (typeof window === "undefined") return "dark";
-  const saved = window.localStorage.getItem(COLOR_MODE_STORAGE_KEY);
-  if (saved === "dark" || saved === "light") return saved;
-  return window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
-    ? "dark"
-    : "light";
-}
-
 export default function PredictPage() {
-  const [lang, setLang] = useState<Lang>("vi");
-  const [colorMode, setColorMode] = useState<ColorMode>("dark");
+  const { colorMode, lang } = useAppContext();
   const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
   const [result, setResult] = useState<PredictResponse | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
-
-  useEffect(() => {
-    const initial = resolveInitialColorMode();
-    document.documentElement.dataset.theme = initial;
-    window.localStorage.setItem(COLOR_MODE_STORAGE_KEY, initial);
-    queueMicrotask(() => setColorMode(initial));
-  }, []);
-
-  const updateColorMode = (next: ColorMode) => {
-    setColorMode(next);
-    window.localStorage.setItem(COLOR_MODE_STORAGE_KEY, next);
-    document.documentElement.dataset.theme = next;
-  };
 
   const antdTheme =
     colorMode === "dark"
@@ -61,15 +34,9 @@ export default function PredictPage() {
               "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
           },
           components: {
-            Card: {
-              colorBgContainer: "#111d3a",
-            },
-            Modal: {
-              colorBgElevated: "#111d3a",
-            },
-            Table: {
-              colorBgContainer: "transparent",
-            },
+            Card: { colorBgContainer: "#111d3a" },
+            Modal: { colorBgElevated: "#111d3a" },
+            Table: { colorBgContainer: "transparent" },
           },
         }
       : {
@@ -87,66 +54,15 @@ export default function PredictPage() {
               "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
           },
           components: {
-            Card: {
-              colorBgContainer: "#ffffff",
-            },
-            Modal: {
-              colorBgElevated: "#ffffff",
-            },
-            Table: {
-              colorBgContainer: "transparent",
-            },
+            Card: { colorBgContainer: "#ffffff" },
+            Modal: { colorBgElevated: "#ffffff" },
+            Table: { colorBgContainer: "transparent" },
           },
         };
 
   return (
     <ConfigProvider theme={antdTheme}>
       <div className="app-container">
-        <div className="top-controls">
-          <div className="theme-switcher">
-            <Segmented
-              value={colorMode}
-              onChange={(v) => updateColorMode(v as ColorMode)}
-              options={[
-                {
-                  value: "light",
-                  label: (
-                    <span style={{ display: "inline-flex", gap: 8 }}>
-                      <SunOutlined />
-                      Light
-                    </span>
-                  ),
-                },
-                {
-                  value: "dark",
-                  label: (
-                    <span style={{ display: "inline-flex", gap: 8 }}>
-                      <MoonOutlined />
-                      Dark
-                    </span>
-                  ),
-                },
-              ]}
-            />
-          </div>
-
-          {/* Language Switcher */}
-          <div className="lang-switcher">
-            <Select
-              value={lang}
-              onChange={(v) => setLang(v)}
-              style={{ width: 120 }}
-              suffixIcon={
-                <GlobalOutlined style={{ color: "var(--accent-cyan)" }} />
-              }
-              options={[
-                { value: "vi", label: "Tieng Viet" },
-                { value: "en", label: "English" },
-              ]}
-            />
-          </div>
-        </div>
-
         {/* Header */}
         <header className="app-header">
           <h1 className="app-title">{t(lang, "title")}</h1>
