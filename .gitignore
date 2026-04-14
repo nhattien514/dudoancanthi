@@ -10,3 +10,10 @@ tmp/
 .codex_project_md_files.txt
 **/.git_backup/
 **/.git_bak/
+.agents/
+.claude/
+.continue/
+.junie/
+skills/
+skills-lock.json
+templates/

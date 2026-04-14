@@ -1,0 +1,43 @@
+-- PreMO Myopia Prediction Database Schema
+
+CREATE TABLE IF NOT EXISTS patients (
+  patient_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  date_of_birth DATE NOT NULL,
+  gender TEXT NOT NULL CHECK (gender IN ('male', 'female')),
+  phone TEXT,
+  email TEXT,
+  parent_name TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_patients_full_name ON patients (full_name);
+CREATE INDEX IF NOT EXISTS idx_patients_created_at ON patients (created_at);
+
+CREATE TABLE IF NOT EXISTS predictions (
+  prediction_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  patient_id BIGINT NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
+  age DOUBLE PRECISION NOT NULL,
+  ser DOUBLE PRECISION NOT NULL,
+  axial_length DOUBLE PRECISION NOT NULL,
+  num_myopic_parents INTEGER NOT NULL CHECK (num_myopic_parents IN (0, 1, 2)),
+  age_group TEXT NOT NULL,
+  total_score INTEGER NOT NULL,
+  max_score INTEGER NOT NULL,
+  parental_score INTEGER NOT NULL,
+  ser_score INTEGER NOT NULL,
+  al_score INTEGER NOT NULL,
+  risk_level TEXT NOT NULL,
+  risk_label TEXT NOT NULL,
+  risk_description TEXT NOT NULL,
+  predicted_onset TEXT NOT NULL,
+  sensitivity DOUBLE PRECISION NOT NULL,
+  specificity DOUBLE PRECISION NOT NULL,
+  auc DOUBLE PRECISION NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_predictions_patient_id ON predictions (patient_id);
+CREATE INDEX IF NOT EXISTS idx_predictions_created_at ON predictions (created_at);

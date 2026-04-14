@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "pdf": "PreMO-risk-indicator-for-website.pdf",
+    "publisher": "Ulster University",
+    "tables": [
+      { "name": "Table 1a", "pages": [1] },
+      { "name": "Table 1b", "pages": [1] },
+      { "name": "Table 1c", "pages": [2] },
+      { "name": "Non-cycloplegic SER estimations", "pages": [1] },
+      { "name": "K(mm) & SER(D) estimations (if axial length unavailable)", "pages": [1] }
+    ]
+  },
+  "riskIndicator": {
+    "inputs": ["age", "sphericalEquivalent", "axialLength", "parentalMyopia"],
+    "ageGroups": [
+      {
+        "id": "6-8",
+        "label": "6–8-Year-Old Children",
+        "ageYears": { "minInclusive": 6, "maxInclusive": 8 },
+        "totalScore": { "min": 0, "max": 9 },
+        "rules": {
+          "parentalMyopia": {
+            "neither_parent_myopic": 0,
+            "one_parent_myopic": 2,
+            "two_parents_myopic": 3
+          },
+          "cycloplegicSER_D": [
+            {
+              "label": "Greater than +1.00D",
+              "minExclusive": 1.0,
+              "maxExclusive": null,
+              "points": 0
+            },
+            {
+              "label": "+0.75D to +1.00D",
+              "minInclusive": 0.75,
+              "maxInclusive": 1.0,
+              "points": 2
+            },
+            {
+              "label": "Less than +0.75D",
+              "minExclusive": null,
+              "maxExclusive": 0.75,
+              "points": 3
+            }
+          ],
+          "nonCycloplegicSER_D_estimations": [
+            {
+              "label": "Greater than +0.75",
+              "minExclusive": 0.75,
+              "maxExclusive": null,
+              "points": 0
+            },
+            {
+              "label": "+0.325 to +0.75",
+              "minInclusive": 0.325,
+              "maxInclusive": 0.75,
+              "points": 2
+            },
+            {
+              "label": "Less than +0.325",
+              "minExclusive": null,
+              "maxExclusive": 0.325,
+              "points": 3
+            }
+          ],
+          "axialLength_mm": [
+            {
+              "label": "Less than 22.93mm",
+              "minExclusive": null,
+              "maxExclusive": 22.93,
+              "points": 0
+            },
+            {
+              "label": "22.94mm to 23.11mm",
+              "minInclusive": 22.94,
+              "maxInclusive": 23.11,
+              "points": 1
+            },
+            {
+              "label": "23.12mm to 23.18mm",
+              "minInclusive": 23.12,
+              "maxInclusive": 23.18,
+              "points": 2
+            },
+            {
+              "label": "23.19 mm or greater",
+              "minInclusive": 23.19,
+              "maxExclusive": null,
+              "points": 3
+            }
+          ],
+          "axialLengthScore_estimations_fromAverageKmm_andCycloplegicSER": {
+            "k_mm_rows": [
+              "7.4 or less",
+              "7.5",
+              "7.6",
+              "7.7",
+              "7.8",
+              "7.9",
+              "8.0 or greater"
+            ],
+            "cycloplegicSER_columns": [
+              "-0.25",
+              "0.00 or +0.25",
+              "+0.50 or +0.75",
+              "+1.00 or +1.25",
+              "+1.50 or +1.75"
+            ],
+            "pointsMatrix": [
+              [0, 0, 0, 0, 0],
+              [1, 0, 0, 0, 0],
+              [3, 2, 1, 0, 0],
+              [3, 3, 2, 1, 0],
+              [3, 3, 3, 2, 1],
+              [3, 3, 3, 3, 2],
+              [3, 3, 3, 3, 3]
+            ]
+          }
+        }
+      },
+      {
+        "id": "9-10",
+        "label": "9–10-Year-Old Children",
+        "ageYears": { "minInclusive": 9, "maxInclusive": 10 },
+        "totalScore": { "min": 0, "max": 6 },
+        "rules": {
+          "parentalMyopia": {
+            "neither_parent_myopic": 0,
+            "one_parent_myopic": 1,
+            "two_parents_myopic": 2
+          },
+          "cycloplegicSER_D": [
+            {
+              "label": "Greater than +0.875D",
+              "minExclusive": 0.875,
+              "maxExclusive": null,
+              "points": 0
+            },
+            {
+              "label": "+0.375D to +0.875D",
+              "minInclusive": 0.375,
+              "maxInclusive": 0.875,
+              "points": 1
+            },
+            {
+              "label": "Less than +0.375D",
+              "minExclusive": null,
+              "maxExclusive": 0.375,
+              "points": 2
+            }
+          ],
+          "nonCycloplegicSER_D_estimations": [
+            {
+              "label": "Greater than +0.625",
+              "minExclusive": 0.625,
+              "maxExclusive": null,
+              "points": 0
+            },
+            {
+              "label": "+0.125 to +0.625",
+              "minInclusive": 0.125,
+              "maxInclusive": 0.625,
+              "points": 1
+            },
+            {
+              "label": "Less than +0.125",
+              "minExclusive": null,
+              "maxExclusive": 0.125,
+              "points": 2
+            }
+          ],
+          "axialLength_mm": [
+            {
+              "label": "Less than 23.33mm",
+              "minExclusive": null,
+              "maxExclusive": 23.33,
+              "points": 0
+            },
+            {
+              "label": "23.33mm to 23.61mm",
+              "minInclusive": 23.33,
+              "maxInclusive": 23.61,
+              "points": 1
+            },
+            {
+              "label": "23.62 mm or greater",
+              "minInclusive": 23.62,
+              "maxExclusive": null,
+              "points": 2
+            }
+          ],
+          "axialLengthScore_estimations_fromAverageKmm_andCycloplegicSER": {
+            "k_mm_rows": [
+              "7.6 or less",
+              "7.7",
+              "7.8",
+              "7.9",
+              "8.0",
+              "8.1",
+              "8.2 or greater"
+            ],
+            "cycloplegicSER_columns": [
+              "-0.25",
+              "0.00 or +0.25",
+              "+0.50 or +0.75",
+              "+1.00 or +1.25",
+              "+1.50 or +1.75"
+            ],
+            "pointsMatrix": [
+              [0, 0, 0, 0, 0],
+              [1, 1, 0, 0, 0],
+              [2, 1, 1, 0, 0],
+              [2, 2, 1, 1, 0],
+              [2, 2, 2, 1, 1],
+              [2, 2, 2, 2, 1],
+              [2, 2, 2, 2, 2]
+            ]
+          }
+        }
+      }
+    ],
+    "riskStratification_table_1c": [
+      {
+        "scoreRangeLabel": "0",
+        "minInclusive": 0,
+        "maxInclusive": 0,
+        "riskCategory": "LITTLE/NO RISK",
+        "predictedRefractiveOutcome": "Likely to remain emmetropic",
+        "suggestedRecall": "2 years",
+        "advice": "Little/No risk of myopia development"
+      },
+      {
+        "scoreRangeLabel": "1-3",
+        "minInclusive": 1,
+        "maxInclusive": 3,
+        "riskCategory": "LOW RISK",
+        "predictedRefractiveOutcome": "Likely to be myopic by 16 years",
+        "suggestedRecall": null,
+        "advice": "Environment & lifestyle modifications‡"
+      },
+      {
+        "scoreRangeLabel": "4-6",
+        "minInclusive": 4,
+        "maxInclusive": 6,
+        "riskCategory": "MODERATE RISK",
+        "predictedRefractiveOutcome": "Likely to be myopic by 13 years",
+        "suggestedRecall": "1 year",
+        "advice": "Environment & lifestyle modifications‡"
+      },
+      {
+        "scoreRangeLabel": "7-9",
+        "minInclusive": 7,
+        "maxInclusive": 9,
+        "riskCategory": "HIGH RISK",
+        "predictedRefractiveOutcome": "Likely to be myopic by 10 years",
+        "suggestedRecall": "1 year",
+        "advice": "Environment & lifestyle modifications‡"
+      }
+    ]
+  }
+}
