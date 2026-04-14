@@ -10,6 +10,7 @@ import path from "path";
 import { calculatePremo, RiskLevel, Lang } from "./premo-engine";
 import pool from "./db";
 import { runMigrations } from "./migrate";
+import spinRouter from "./routes/spin";
 
 const app = express();
 const PORT = 5000;
@@ -296,6 +297,8 @@ app.get("/api/scoring-table", (_req: Request, res: Response) => {
     ],
   });
 });
+
+app.use("/api/spin", spinRouter);
 
 // ==================== Start Server ====================
 

@@ -41,3 +41,15 @@ CREATE TABLE IF NOT EXISTS predictions (
 
 CREATE INDEX IF NOT EXISTS idx_predictions_patient_id ON predictions (patient_id);
 CREATE INDEX IF NOT EXISTS idx_predictions_created_at ON predictions (created_at);
+
+CREATE TABLE IF NOT EXISTS spin_results (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  phone TEXT NOT NULL UNIQUE,
+  prize_index INTEGER NOT NULL,
+  prize_name TEXT NOT NULL,
+  full_name TEXT,
+  spun_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  registered_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS idx_spin_results_phone ON spin_results (phone);
