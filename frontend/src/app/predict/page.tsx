@@ -182,7 +182,7 @@ export default function PredictPage() {
           </div>
 
           {/* Right Column */}
-          <div style={{ position: "sticky", top: 20 }}>
+          <div style={{ position: "sticky", top: 72 }}>
             <ResultPanel lang={lang} result={result} />
           </div>
         </div>
