@@ -16,11 +16,11 @@ export interface SpinWheelHandle {
   spin: (targetIndex: number) => void;
 }
 
-const SIZE = 280;
-const CX = SIZE / 2;   // 140
-const CY = SIZE / 2;   // 140
-const R = 131;          // segment radius
-const ICON_R = 91;      // icon distance from center
+const SIZE = 360;
+const CX = SIZE / 2;   // 180
+const CY = SIZE / 2;   // 180
+const R = 168;          // segment radius
+const ICON_R = 117;     // icon distance from center
 
 // SVG arc path for segment i (6 segments of 60° each, starting from top/12-o'clock)
 function segmentPath(i: number): string {
@@ -71,16 +71,16 @@ const SpinWheel = forwardRef<SpinWheelHandle, object>(function SpinWheel(_props,
       <div
         style={{
           position: "absolute",
-          top: -21,
+          top: -27,
           left: "50%",
           transform: "translateX(-50%)",
           zIndex: 3,
           width: 0,
           height: 0,
-          borderLeft: "16px solid transparent",
-          borderRight: "16px solid transparent",
-          borderTop: "28px solid #00d4ff",
-          filter: "drop-shadow(0 0 6px #00d4ff)",
+          borderLeft: "20px solid transparent",
+          borderRight: "20px solid transparent",
+          borderTop: "36px solid #00d4ff",
+          filter: "drop-shadow(0 0 8px #00d4ff)",
         }}
       />
 
@@ -125,7 +125,7 @@ const SpinWheel = forwardRef<SpinWheelHandle, object>(function SpinWheel(_props,
                 left: pos.x,
                 top: pos.y,
                 transform: "translate(-50%, -50%)",
-                fontSize: 32,
+                fontSize: 40,
                 pointerEvents: "none",
                 lineHeight: 1,
               }}
@@ -143,15 +143,15 @@ const SpinWheel = forwardRef<SpinWheelHandle, object>(function SpinWheel(_props,
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: 56,
-          height: 56,
+          width: 72,
+          height: 72,
           background: "#060b18",
           borderRadius: "50%",
           border: "3px solid #1a2d52",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 24,
+          fontSize: 30,
           zIndex: 2,
         }}
       >

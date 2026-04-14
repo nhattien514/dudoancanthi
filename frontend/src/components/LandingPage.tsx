@@ -194,8 +194,8 @@ export default function LandingPage() {
           Nhập số điện thoại để tham gia — mỗi người quay 1 lần
         </p>
 
-        <div style={{ display: "flex", gap: 40, justifyContent: "center", alignItems: "center", flexWrap: "wrap" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
             <Input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
