@@ -1,0 +1,12 @@
+node_modules/
+dist/
+tmp/
+*.log
+.env
+.env.*
+!.env.example
+.playwright-mcp/
+.codex_md_files.txt
+.codex_project_md_files.txt
+**/.git_backup/
+**/.git_bak/
