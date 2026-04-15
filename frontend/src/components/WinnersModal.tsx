@@ -108,7 +108,7 @@ export default function WinnersModal({ open, onClose }: WinnersModalProps) {
       onCancel={onClose}
       footer={null}
       width={720}
-      styles={{ content: { background: "#111d3a", padding: 0 }, header: { background: "#111d3a", padding: "20px 24px 0" } }}
+      styles={{ body: { background: "#111d3a", padding: 0 }, header: { background: "#111d3a", padding: "20px 24px 0" } }}
       title={
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingRight: 32 }}>
           <span style={{ fontSize: 17, fontWeight: 800, color: "#fff" }}>
