@@ -15,27 +15,40 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 const COLOR_MODE_KEY = "vietcan-color-mode";
+const LANG_KEY = "vietcan-lang";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [colorMode, setColorModeState] = useState<ColorMode>("dark");
-  const [lang, setLang] = useState<Lang>("vi");
+  const [lang, setLangState] = useState<Lang>("vi");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(COLOR_MODE_KEY);
-    const initial: ColorMode =
-      saved === "dark" || saved === "light"
-        ? saved
+    const savedColor = window.localStorage.getItem(COLOR_MODE_KEY);
+    const initialColor: ColorMode =
+      savedColor === "dark" || savedColor === "light"
+        ? savedColor
         : window.matchMedia?.("(prefers-color-scheme: dark)")?.matches
         ? "dark"
         : "light";
-    document.documentElement.dataset.theme = initial;
-    queueMicrotask(() => setColorModeState(initial));
+    document.documentElement.dataset.theme = initialColor;
+
+    const savedLang = window.localStorage.getItem(LANG_KEY);
+    const initialLang: Lang = savedLang === "en" ? "en" : "vi";
+
+    queueMicrotask(() => {
+      setColorModeState(initialColor);
+      setLangState(initialLang);
+    });
   }, []);
 
   function setColorMode(next: ColorMode) {
     setColorModeState(next);
     window.localStorage.setItem(COLOR_MODE_KEY, next);
     document.documentElement.dataset.theme = next;
+  }
+
+  function setLang(next: Lang) {
+    setLangState(next);
+    window.localStorage.setItem(LANG_KEY, next);
   }
 
   return (
