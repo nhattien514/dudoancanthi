@@ -80,26 +80,38 @@ export default function Navbar() {
         fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
       }}
     >
-      <Link
-        href="/"
-        style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}
-      >
-        <div
-          style={{
-            width: 28,
-            height: 28,
-            background: "linear-gradient(135deg, #00d4ff, #0ea5a0)",
-            borderRadius: 6,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 14,
-          }}
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <Link
+          href="/"
+          style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}
         >
-          👁
-        </div>
-        <span style={{ color: "#fff", fontWeight: 800, fontSize: 15 }}>Viet Can</span>
-      </Link>
+          <div
+            style={{
+              width: 28,
+              height: 28,
+              background: "linear-gradient(135deg, #00d4ff, #0ea5a0)",
+              borderRadius: 6,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 14,
+            }}
+          >
+            👁
+          </div>
+          <span style={{ color: "#fff", fontWeight: 800, fontSize: 15 }}>Viet Can</span>
+        </Link>
+
+        <Link href="/" style={pathname === "/" ? activeStyle : inactiveStyle}>
+          {lang === "en" ? "Home" : "Trang Chủ"}
+        </Link>
+        <Link href="/predict" style={pathname === "/predict" ? activeStyle : inactiveStyle}>
+          preMO
+        </Link>
+        <Link href="/assessment" style={pathname === "/assessment" ? activeStyle : inactiveStyle}>
+          VietCan
+        </Link>
+      </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <ConfigProvider theme={navAntdTheme(colorMode)}>
@@ -141,12 +153,6 @@ export default function Navbar() {
           />
         </ConfigProvider>
 
-        <Link href="/" style={pathname === "/" ? activeStyle : inactiveStyle}>
-          Trang Chủ
-        </Link>
-        <Link href="/predict" style={pathname === "/predict" ? activeStyle : inactiveStyle}>
-          Dự Đoán
-        </Link>
         <a
           href="https://vietcan.com/"
           target="_blank"

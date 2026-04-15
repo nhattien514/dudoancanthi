@@ -42,6 +42,36 @@ CREATE TABLE IF NOT EXISTS predictions (
 CREATE INDEX IF NOT EXISTS idx_predictions_patient_id ON predictions (patient_id);
 CREATE INDEX IF NOT EXISTS idx_predictions_created_at ON predictions (created_at);
 
+-- Advanced clinical assessment (AL/CR ratio, growth rate, environmental factors)
+CREATE TABLE IF NOT EXISTS clinical_assessments (
+  assessment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  patient_id BIGINT NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
+  age DOUBLE PRECISION NOT NULL,
+  sex TEXT NOT NULL CHECK (sex IN ('male', 'female')),
+  ser DOUBLE PRECISION NOT NULL,
+  axial_length DOUBLE PRECISION NOT NULL,
+  corneal_radius DOUBLE PRECISION,
+  al_cr_ratio DOUBLE PRECISION,
+  prev_axial_length DOUBLE PRECISION,
+  months_since_prev DOUBLE PRECISION,
+  al_growth_per_year DOUBLE PRECISION,
+  num_myopic_parents INTEGER NOT NULL CHECK (num_myopic_parents IN (0, 1, 2)),
+  computer_hours_per_day DOUBLE PRECISION,
+  outdoor_hours_per_day DOUBLE PRECISION,
+  env_risk_score DOUBLE PRECISION,
+  al_tier TEXT,
+  alcr_tier TEXT,
+  growth_tier TEXT,
+  ser_tier TEXT,
+  overall_tier TEXT NOT NULL,
+  overall_label TEXT NOT NULL,
+  recommendations JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_clinical_patient_id ON clinical_assessments (patient_id);
+CREATE INDEX IF NOT EXISTS idx_clinical_created_at ON clinical_assessments (created_at);
+
 CREATE TABLE IF NOT EXISTS spin_results (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   phone TEXT NOT NULL UNIQUE,

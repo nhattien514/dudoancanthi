@@ -19,6 +19,15 @@ export const apiClient = {
   predict: (body: Record<string, unknown>) =>
     apiFetch("/predict", { method: "POST", body: JSON.stringify(body) }),
 
+  clinicalAssessment: (body: Record<string, unknown>) =>
+    apiFetch("/clinical-assessment", { method: "POST", body: JSON.stringify(body) }),
+
+  getPatientAssessments: (id: string) =>
+    apiFetch(`/api/patients/${id}/clinical-assessments`),
+
+  deleteAssessment: (id: string) =>
+    apiFetch(`/api/clinical-assessments/${id}`, { method: "DELETE" }),
+
   getPatients: (search?: string | null) =>
     apiFetch(`/api/patients${search ? `?search=${encodeURIComponent(search)}` : ""}`),
 

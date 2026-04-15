@@ -9,6 +9,7 @@ import "dotenv/config";
 import express, { Request, Response } from "express";
 import path from "path";
 import { calculatePremo, RiskLevel, Lang } from "./premo-engine";
+import { calculateClinical, type Sex } from "./clinical-engine";
 import pool from "./db";
 import { runMigrations } from "./migrate";
 import spinRouter from "./routes/spin";
@@ -297,6 +298,117 @@ app.get("/api/scoring-table", (_req: Request, res: Response) => {
       { score: "7-9", level: "Nguy cơ cao", prediction: "Cận thị trước 10 tuổi" },
     ],
   });
+});
+
+// ==================== Clinical Assessment Endpoint ====================
+
+interface ClinicalBody {
+  age: number;
+  sex: Sex;
+  ser: number;
+  axial_length: number;
+  num_myopic_parents: number;
+  corneal_radius?: number;
+  prev_axial_length?: number;
+  months_since_prev?: number;
+  computer_hours_per_day?: number;
+  outdoor_hours_per_day?: number;
+  lang?: string;
+  patient_id?: number;
+}
+
+const TIER_COLORS: Record<string, string> = {
+  safe: "#22c55e",
+  warning: "#f97316",
+  intervention: "#ef4444",
+};
+
+app.post("/clinical-assessment", async (req: Request<{}, {}, ClinicalBody>, res: Response) => {
+  try {
+    const b = req.body;
+    const validLang: Lang = b.lang === "en" ? "en" : "vi";
+
+    const result = calculateClinical({
+      age: Number(b.age),
+      sex: b.sex,
+      ser: Number(b.ser),
+      axialLength: Number(b.axial_length),
+      numMyopicParents: Number(b.num_myopic_parents),
+      cornealRadius: b.corneal_radius != null ? Number(b.corneal_radius) : undefined,
+      prevAxialLength: b.prev_axial_length != null ? Number(b.prev_axial_length) : undefined,
+      monthsSincePrev: b.months_since_prev != null ? Number(b.months_since_prev) : undefined,
+      computerHoursPerDay: b.computer_hours_per_day != null ? Number(b.computer_hours_per_day) : undefined,
+      outdoorHoursPerDay: b.outdoor_hours_per_day != null ? Number(b.outdoor_hours_per_day) : undefined,
+      lang: validLang,
+    });
+
+    let savedId: number | null = null;
+    if (b.patient_id) {
+      try {
+        const insert = await pool.query(
+          `INSERT INTO clinical_assessments
+           (patient_id, age, sex, ser, axial_length, corneal_radius, al_cr_ratio,
+            prev_axial_length, months_since_prev, al_growth_per_year,
+            num_myopic_parents, computer_hours_per_day, outdoor_hours_per_day, env_risk_score,
+            al_tier, alcr_tier, growth_tier, ser_tier, overall_tier, overall_label, recommendations)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
+           RETURNING assessment_id`,
+          [
+            b.patient_id, Number(b.age), b.sex, Number(b.ser), Number(b.axial_length),
+            b.corneal_radius ?? null, result.alCrRatio,
+            b.prev_axial_length ?? null, b.months_since_prev ?? null, result.alGrowthPerYear,
+            Number(b.num_myopic_parents),
+            b.computer_hours_per_day ?? null, b.outdoor_hours_per_day ?? null, result.envRiskScore,
+            result.alTier, result.alcrTier, result.growthTier, result.serTier,
+            result.overallTier, result.overallLabel, JSON.stringify(result.recommendations),
+          ]
+        );
+        savedId = insert.rows[0].assessment_id;
+      } catch (dbErr) {
+        console.error("Failed to save clinical assessment:", dbErr);
+      }
+    }
+
+    res.json({
+      success: true,
+      assessment_id: savedId,
+      tier_color: TIER_COLORS[result.overallTier],
+      ...result,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Dữ liệu không hợp lệ";
+    res.status(400).json({ success: false, error: message });
+  }
+});
+
+app.delete("/api/clinical-assessments/:id", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(
+      "DELETE FROM clinical_assessments WHERE assessment_id=$1 RETURNING assessment_id",
+      [req.params.id]
+    );
+    if (result.rows.length === 0) {
+      res.status(404).json({ success: false, error: "Không tìm thấy dữ liệu" });
+      return;
+    }
+    res.json({ success: true });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Lỗi xóa";
+    res.status(500).json({ success: false, error: message });
+  }
+});
+
+app.get("/api/patients/:id/clinical-assessments", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(
+      "SELECT * FROM clinical_assessments WHERE patient_id = $1 ORDER BY created_at DESC",
+      [req.params.id]
+    );
+    res.json({ success: true, assessments: result.rows });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Lỗi truy vấn";
+    res.status(500).json({ success: false, error: message });
+  }
 });
 
 app.use("/api/spin", spinRouter);
