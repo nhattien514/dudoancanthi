@@ -172,6 +172,68 @@ const translations: Record<Lang, Record<string, string>> = {
     premo_print_onset: "Dự đoán khởi phát",
     premo_print_breakdown: "Chi tiết điểm thành phần",
     premo_print_accuracy: "Độ chính xác mô hình",
+
+    // Navbar
+    nav_home: "Trang Chủ",
+    nav_predict: "preMO",
+    nav_assessment: "VietCan",
+    nav_website: "vietcan.com ↗",
+    nav_light: "Light",
+    nav_dark: "Dark",
+    nav_lang_vi: "Tiếng Việt",
+    nav_lang_en: "English",
+
+    // Landing hero
+    home_eyebrow_care: "Chăm sóc mắt trẻ em",
+    home_hero_brand: "Viet Can",
+    home_hero_title: "Dự Đoán Nguy Cơ Cận Thị",
+    home_hero_desc:
+      "Công cụ đánh giá nguy cơ cận thị ở trẻ em 6–10 tuổi, dựa trên mô hình khoa học PreMO được xác thực quốc tế",
+    home_btn_start: "Bắt Đầu Dự Đoán →",
+    home_btn_spin: "Quay Thưởng 🎰",
+
+    // Landing about
+    home_about_eyebrow: "Về chúng tôi",
+    home_about_title: "Viet Can — Đồng Hành Cùng Thị Lực Trẻ Việt",
+    home_about_desc_pre: "là nền tảng chăm sóc sức khỏe thị lực chuyên biệt dành cho trẻ em Việt Nam. Chúng tôi ứng dụng mô hình dự đoán cận thị",
+    home_about_desc_post: "— được xác thực khoa học quốc tế — để phát hiện sớm nguy cơ và can thiệp kịp thời.",
+    home_highlight_clinic_title: "Hệ thống phòng khám",
+    home_highlight_clinic_sub: "Trên toàn quốc",
+    home_highlight_doctor_title: "Bác sĩ chuyên khoa",
+    home_highlight_doctor_sub: "Nhãn khoa nhi có kinh nghiệm",
+    home_stat_children: "Trẻ em được khám",
+    home_stat_accuracy: "Độ chính xác dự đoán",
+    home_stat_experience: "Kinh nghiệm hoạt động",
+    home_stat_children_value: "10.000+",
+    home_stat_accuracy_value: "95%",
+    home_stat_experience_value: "8 năm",
+    home_visit_site: "🌐 Truy cập vietcan.com ↗",
+
+    // Landing spin
+    home_spin_eyebrow: "Sự kiện đặc biệt",
+    home_spin_title: "🎰 Vòng Quay May Mắn",
+    home_spin_desc: "Nhập số điện thoại để tham gia — mỗi người quay 1 lần",
+    home_spin_phone_placeholder: "📱 Nhập số điện thoại (VD: 0901234567)",
+    home_spin_btn: "🎰 QUAY NGAY",
+    home_spin_winners_btn: "Danh sách trúng thưởng",
+    home_spin_prizes_label: "Danh sách giải thưởng",
+    home_spin_already_spun: "Số điện thoại này đã tham gia quay thưởng.",
+    home_spin_network_error: "Lỗi kết nối. Vui lòng thử lại.",
+
+    // Landing services
+    home_services_title: "Dịch Vụ Của Chúng Tôi",
+    home_services_desc: "Chăm sóc sức khỏe thị lực toàn diện cho trẻ",
+    home_service_predict_title: "Dự Đoán Nguy Cơ",
+    home_service_predict_desc: "Đánh giá nguy cơ cận thị bằng mô hình khoa học PreMO được xác thực quốc tế",
+    home_service_exam_title: "Khám Mắt",
+    home_service_exam_desc: "Kiểm tra thị lực và tư vấn bởi bác sĩ chuyên khoa nhãn nhi",
+    home_service_track_title: "Theo Dõi Tiến Triển",
+    home_service_track_desc: "Lưu lịch sử khám và theo dõi sự phát triển thị lực của trẻ theo thời gian",
+
+    // Landing footer
+    home_footer_copyright: "© 2026 Viet Can · Chăm sóc mắt trẻ em Việt Nam",
+    home_footer_email: "info@vietcan.vn",
+    home_footer_site_link: "🌐 vietcan.com ↗",
   },
   en: {
     title: "PreMO - Myopia Risk Prediction",
@@ -344,6 +406,68 @@ const translations: Record<Lang, Record<string, string>> = {
     premo_print_onset: "Predicted onset",
     premo_print_breakdown: "Score breakdown",
     premo_print_accuracy: "Model accuracy",
+
+    // Navbar
+    nav_home: "Home",
+    nav_predict: "preMO",
+    nav_assessment: "VietCan",
+    nav_website: "vietcan.com ↗",
+    nav_light: "Light",
+    nav_dark: "Dark",
+    nav_lang_vi: "Tiếng Việt",
+    nav_lang_en: "English",
+
+    // Landing hero
+    home_eyebrow_care: "Children's Eye Care",
+    home_hero_brand: "Viet Can",
+    home_hero_title: "Myopia Risk Prediction",
+    home_hero_desc:
+      "A risk-assessment tool for myopia in children aged 6–10, built on the internationally validated PreMO model",
+    home_btn_start: "Start Prediction →",
+    home_btn_spin: "Lucky Draw 🎰",
+
+    // Landing about
+    home_about_eyebrow: "About us",
+    home_about_title: "Viet Can — Caring for Vietnamese Children's Vision",
+    home_about_desc_pre: "is a specialized vision care platform for Vietnamese children. We apply the myopia prediction model",
+    home_about_desc_post: "— internationally validated — to detect risks early and intervene in time.",
+    home_highlight_clinic_title: "Clinic network",
+    home_highlight_clinic_sub: "Nationwide",
+    home_highlight_doctor_title: "Specialist doctors",
+    home_highlight_doctor_sub: "Experienced pediatric ophthalmologists",
+    home_stat_children: "Children screened",
+    home_stat_accuracy: "Prediction accuracy",
+    home_stat_experience: "Years of operation",
+    home_stat_children_value: "10,000+",
+    home_stat_accuracy_value: "95%",
+    home_stat_experience_value: "8 years",
+    home_visit_site: "🌐 Visit vietcan.com ↗",
+
+    // Landing spin
+    home_spin_eyebrow: "Special event",
+    home_spin_title: "🎰 Lucky Spin Wheel",
+    home_spin_desc: "Enter your phone number to join — one spin per person",
+    home_spin_phone_placeholder: "📱 Enter phone (e.g. 0901234567)",
+    home_spin_btn: "🎰 SPIN NOW",
+    home_spin_winners_btn: "Winners list",
+    home_spin_prizes_label: "Prize list",
+    home_spin_already_spun: "This phone number has already joined the draw.",
+    home_spin_network_error: "Network error. Please try again.",
+
+    // Landing services
+    home_services_title: "Our Services",
+    home_services_desc: "Comprehensive vision care for children",
+    home_service_predict_title: "Risk Prediction",
+    home_service_predict_desc: "Assess myopia risk with the internationally validated PreMO scientific model",
+    home_service_exam_title: "Eye Examination",
+    home_service_exam_desc: "Vision check-ups and consultation by pediatric ophthalmologists",
+    home_service_track_title: "Progress Tracking",
+    home_service_track_desc: "Save examination history and track a child's vision development over time",
+
+    // Landing footer
+    home_footer_copyright: "© 2026 Viet Can · Children's Eye Care in Vietnam",
+    home_footer_email: "info@vietcan.vn",
+    home_footer_site_link: "🌐 vietcan.com ↗",
   },
 };
 

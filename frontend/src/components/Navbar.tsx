@@ -2,42 +2,11 @@
 import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ConfigProvider, Segmented, Select, theme } from "antd";
+import { Segmented, Select } from "antd";
 import { GlobalOutlined, MoonOutlined, SunOutlined } from "@ant-design/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import type { ColorMode } from "@/contexts/AppContext";
-
-function navAntdTheme(colorMode: ColorMode) {
-  return colorMode === "dark"
-    ? {
-        algorithm: theme.darkAlgorithm,
-        token: {
-          colorPrimary: "#00d4ff",
-          colorBgBase: "#0a1128",
-          colorBgContainer: "#111d3a",
-          colorBgElevated: "#111d3a",
-          colorBorder: "#1a2d52",
-          colorText: "#e8edf5",
-          colorTextSecondary: "#8899b8",
-          borderRadius: 10,
-          fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        },
-      }
-    : {
-        algorithm: theme.defaultAlgorithm,
-        token: {
-          colorPrimary: "#00a7c7",
-          colorBgBase: "#f7f9ff",
-          colorBgContainer: "#ffffff",
-          colorBgElevated: "#ffffff",
-          colorBorder: "#e5e7eb",
-          colorText: "#0f172a",
-          colorTextSecondary: "#475569",
-          borderRadius: 10,
-          fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        },
-      };
-}
+import { t } from "@/lib/i18n";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -45,7 +14,7 @@ export default function Navbar() {
 
   const activeStyle: React.CSSProperties = {
     padding: "5px 14px",
-    background: "#00d4ff",
+    background: "var(--accent-cyan)",
     color: "#000",
     borderRadius: 20,
     fontWeight: 600,
@@ -56,7 +25,7 @@ export default function Navbar() {
 
   const inactiveStyle: React.CSSProperties = {
     padding: "5px 14px",
-    color: "#8899b8",
+    color: "var(--text-secondary)",
     fontSize: 13,
     textDecoration: "none",
     whiteSpace: "nowrap",
@@ -70,8 +39,8 @@ export default function Navbar() {
         left: 0,
         right: 0,
         height: 52,
-        background: "#111d3a",
-        borderBottom: "1px solid #1a2d52",
+        background: "var(--bg-card)",
+        borderBottom: "1px solid var(--border-subtle)",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -89,7 +58,7 @@ export default function Navbar() {
             style={{
               width: 28,
               height: 28,
-              background: "linear-gradient(135deg, #00d4ff, #0ea5a0)",
+              background: "linear-gradient(135deg, var(--accent-cyan), var(--accent-teal))",
               borderRadius: 6,
               display: "flex",
               alignItems: "center",
@@ -99,67 +68,67 @@ export default function Navbar() {
           >
             👁
           </div>
-          <span style={{ color: "#fff", fontWeight: 800, fontSize: 15 }}>Viet Can</span>
+          <span style={{ color: "var(--text-primary)", fontWeight: 800, fontSize: 15 }}>
+            Viet Can
+          </span>
         </Link>
 
         <Link href="/" style={pathname === "/" ? activeStyle : inactiveStyle}>
-          {lang === "en" ? "Home" : "Trang Chủ"}
+          {t(lang, "nav_home")}
         </Link>
         <Link href="/predict" style={pathname === "/predict" ? activeStyle : inactiveStyle}>
-          preMO
+          {t(lang, "nav_predict")}
         </Link>
         <Link href="/assessment" style={pathname === "/assessment" ? activeStyle : inactiveStyle}>
-          VietCan
+          {t(lang, "nav_assessment")}
         </Link>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <ConfigProvider theme={navAntdTheme(colorMode)}>
-          <Segmented
-            size="small"
-            value={colorMode}
-            onChange={(v) => setColorMode(v as ColorMode)}
-            options={[
-              {
-                value: "light",
-                label: (
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                    <SunOutlined />
-                    <span style={{ fontSize: 11 }}>Light</span>
-                  </span>
-                ),
-              },
-              {
-                value: "dark",
-                label: (
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                    <MoonOutlined />
-                    <span style={{ fontSize: 11 }}>Dark</span>
-                  </span>
-                ),
-              },
-            ]}
-          />
-          <Select
-            size="small"
-            value={lang}
-            onChange={(v) => setLang(v)}
-            style={{ width: 110 }}
-            suffixIcon={<GlobalOutlined style={{ color: "#00d4ff" }} />}
-            options={[
-              { value: "vi", label: "Tiếng Việt" },
-              { value: "en", label: "English" },
-            ]}
-          />
-        </ConfigProvider>
+        <Segmented
+          size="small"
+          value={colorMode}
+          onChange={(v) => setColorMode(v as ColorMode)}
+          options={[
+            {
+              value: "light",
+              label: (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <SunOutlined />
+                  <span style={{ fontSize: 11 }}>{t(lang, "nav_light")}</span>
+                </span>
+              ),
+            },
+            {
+              value: "dark",
+              label: (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <MoonOutlined />
+                  <span style={{ fontSize: 11 }}>{t(lang, "nav_dark")}</span>
+                </span>
+              ),
+            },
+          ]}
+        />
+        <Select
+          size="small"
+          value={lang}
+          onChange={(v) => setLang(v)}
+          style={{ width: 110 }}
+          suffixIcon={<GlobalOutlined style={{ color: "var(--accent-cyan)" }} />}
+          options={[
+            { value: "vi", label: t(lang, "nav_lang_vi") },
+            { value: "en", label: t(lang, "nav_lang_en") },
+          ]}
+        />
 
         <a
           href="https://vietcan.com/"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#8899b8", fontSize: 12, textDecoration: "none" }}
+          style={{ color: "var(--text-secondary)", fontSize: 12, textDecoration: "none" }}
         >
-          vietcan.com ↗
+          {t(lang, "nav_website")}
         </a>
       </div>
     </nav>
